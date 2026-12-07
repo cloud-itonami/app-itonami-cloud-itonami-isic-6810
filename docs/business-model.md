@@ -29,14 +29,13 @@
 > are existing licensed real-estate businesses, and the product runs in the
 > operator's own environment. The company keeps no per-operator instance or
 > state on its servers. The "managed hosting subscription" line and the
-> "Managed Starter" tier below describe the earlier plan and are not offered
-> in that form; what replaces them (setup, support retainer, jurisdiction
-> pack) and at what price is not decided. The checkout link below is
-> unchanged.
+> "Managed Starter" tier below described the earlier plan and are not offered
+> in that form. What is sold instead is the self-hosted launch below: a setup
+> fee plus a support retainer, priced 2026-11-23 (owner, AWAI-3719).
 
 - self-host setup fee
-- managed hosting subscription per agency
-- support retainer with SLA
+- ~~managed hosting subscription per agency~~ (deleted 2026-11-23: not offered. The product is self-contained — it runs in the operator's own environment, and the company keeps no per-operator instance on its servers.)
+- support retainer (best effort, weekdays 10:00–18:00 JST, one email window; no numeric response promise)
 - listing and settlement integration
 - per-closing execution fee (intake through closing handoff)
 - jurisdiction-pack licensing: a maintained, spec-cited disclosure/title
@@ -44,7 +43,10 @@
 
 | Package | Customer | Price shape |
 |---|---|---|
-| Managed Starter | 店舗1–3・管理戸数100–500戸・内勤3–10名の地域密着型仲介兼管理会社 | ¥30,000/月 flat |
+| Self-hosted Launch (setup) | 店舗1–3・管理戸数100–500戸・内勤3–10名の地域密着型仲介兼管理会社 | ¥150,000 one-time (税別) |
+| Support & updates (monthly) | 同上 | ¥30,000/月 (税別) |
+
+The package is a setup engagement, not a hosted subscription: we provide repo setup support for the operator's own environment, a procedure for migrating their initial inventory, and one training. It does not promise the full 3-app install (登記・締結前確認・引渡し) until an installable package exists (M2/M4). Under the monthly retainer we prepare to track jurisdiction changes (provisional pack; we call it "maintain" only after a licensed reviewer is confirmed). The operator keeps the data; we keep no instance.
 
 **Market-anchored (2026-08-10)**: benchmarked against the real
 不動産業務管理/賃貸管理 and real-estate transaction-management markets. Of the
@@ -90,14 +92,17 @@ which いえらぶ actually sells a complete starter bundle, and with dotloop at
 mid-sized 6-agent office, so it is defensible from both the domestic and the
 international comparison axis.
 
-**Subscribe (2026-08-10)**: a live Stripe Payment Link for the Managed Starter
-tier (¥30,000/月 flat) is available now — [**subscribe to Managed
-Starter**](https://buy.stripe.com/aFadRa72vfVSe9OdiieEo06). This is a no-code
-Stripe-hosted checkout; nothing in this repo's actor code changed. After
-subscribing, contact gftdcojp to arrange managed-tenant setup (manual
-fulfillment today, no automated onboarding yet). **No agency has claimed or
-subscribed to this tier yet — this is a live, working checkout with zero paid
-tenants, not a claim of existing revenue.**
+**Checkout (PLACEHOLDER — not purchasable, 2026-11-23)**: product definitions,
+tax handling, billing cycles and cancellation proposals for the replacement
+links are in [self-hosted-offer.md](self-hosted-offer.md); that page is the
+slot the two Payment Links fill. This document must not claim purchasability
+until the links exist (Stripe links are not yet created; the owner creates them
+in the Stripe dashboard, see §6 of that page). The earlier Stripe Payment Link for
+"Managed Starter" (`buy.stripe.com/aFadRa72vfVSe9OdiieEo06`, ¥30,000/月
+flat, created 2026-08-10) sold managed hosting, which is not what we deliver,
+so it is retired — see the one-paragraph retirement note in
+[self-hosted-offer.md](self-hosted-offer.md) §5. **No agency has claimed or
+subscribed to any tier — zero paid tenants, not a claim of existing revenue.**
 
 ## Trust Controls
 - listings require an identified parcel

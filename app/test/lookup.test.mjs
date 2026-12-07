@@ -2,9 +2,8 @@
 // route, sent only after an explicit Allow. Run after `npm run build`.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { readFileSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { resolve, join } from "node:path";
@@ -76,14 +75,12 @@ test("the guest is one self-contained document, pinned and verified by the canon
   assert.ok(html.includes(hash(scripts[0][2])), "the guest script is admitted by hash");
   assert.ok(!/<link\b|<script\b[^>]*\bsrc=/i.test(host.guest), "the guest loads no file");
   assert.equal(host.foreignInfo, "https://disclosures.awai.network/network.itonami.registry/foreign-info.html");
-  const file = join(tmpdir(), `registry-guest-${process.pid}.mjs`);
-  await writeFile(file, scripts[0][2]);
-  execFileSync(process.execPath, ["--check", file]);
+  execFileSync(process.execPath, ["--input-type=module", "--check"], { input: scripts[0][2] });
 });
 
 test("the query sends only rounded coordinates and an offered radius", () => {
-  const q = buildQuery({ lat: 35.658612345, lon: 139.745412345, radiusKm: 1 });
-  assert.match(q, /Point\(139\.745 35\.659\)/);
+  const q = buildQuery({ lat: 0.458612345, lon: -30.745412345, radiusKm: 1 });
+  assert.match(q, /Point\(-30\.745 0\.459\)/);
   assert.match(q, /wikibase:radius "1"/);
   assert.match(q, /wdt:P127/);
   assert.throws(() => buildQuery({ lat: 0, lon: 0, radiusKm: 3 }), /radius/);
@@ -100,7 +97,7 @@ test("results are grouped per place and natural persons are not named", () => {
   const b = (item, label, owner, ownerLabel, human, dist) => ({
     item: { value: `http://www.wikidata.org/entity/${item}` }, itemLabel: { value: label },
     owner: { value: `http://www.wikidata.org/entity/${owner}` }, ownerLabel: { value: ownerLabel },
-    human: { value: String(human) }, coord: { value: "Point(139.7454 35.6586)" }, dist: { value: String(dist) },
+    human: { value: String(human) }, coord: { value: "Point(-30.7454 0.4586)" }, dist: { value: String(dist) },
   });
   const out = parseResults({ results: { bindings: [
     b("Q2", "建物 B", "Q20", "会社", false, 0.6),
@@ -113,7 +110,7 @@ test("results are grouped per place and natural persons are not named", () => {
   assert.deepEqual(out[0].owners, [{ id: "", label: "個人", person: true }]);
   assert.ok(!JSON.stringify(out).includes("山田太郎"));
   assert.deepEqual(out[1].owners.map((o) => o.label), ["会社", "自治体"]);
-  assert.equal(out[0].lat, 35.6586);
+  assert.equal(out[0].lat, 0.4586);
   assert.throws(() => parseResults({}), /SPARQL/);
 });
 
@@ -149,7 +146,7 @@ test("denying the lookup sends no request", async () => {
     const broker = runtime.createClientOperationBroker({ runtime: descriptor, requestedCapabilities: capabilities, approvedOperations: [op],
       hostSupportedOperations: [[op.capability, op.service, op.operation]], consentHost: host.handle });
     const lookup = createLookup({ descriptor, invoke: (selector, payload, options) => broker.invoke(selector, payload, options) });
-    await assert.rejects(lookup.search({ lat: 35.6586, lon: 139.7454, radiusKm: 1 }), /not approved/);
+    await assert.rejects(lookup.search({ lat: 0.4586, lon: -30.7454, radiusKm: 1 }), /not approved/);
     assert.equal(host.seen.length, 1, "the dialog was shown");
     assert.deepEqual(calls, [], "no request was sent");
   } finally { globalThis.fetch = originalFetch; }
@@ -189,12 +186,12 @@ test("only the approximate place is sent: about 100 m (3 decimals) for every off
   // A radius under 100 m would need a finer grid, but only as fine as the radius.
   assert.equal(decimalsFor(0.05), 4);
   assert.equal(decimalsFor(0.005), 5);
-  assert.equal(roundCoordinate(35.6586, 90), 35.659);
+  assert.equal(roundCoordinate(0.4586, 90), 0.459);
   assert.equal(roundCoordinate(-0.0004, 90), 0);
-  assert.equal(roundCoordinate(139.7454999, 180), 139.745);
+  assert.equal(roundCoordinate(-30.7454999, 180), -30.745);
   assert.throws(() => roundCoordinate(Number.NaN, 90), /coordinate/);
   // Whatever the input precision, the query carries at most 3 decimals per coordinate.
-  for (const [lat, lon] of [[35.658612345, 139.745412345], [-33.8567844, 151.213108], [0.00049, -0.00051], [89.9999999, -179.9999999]]) {
+  for (const [lat, lon] of [[0.458612345, -30.745412345], [-0.8567844, -31.213108], [0.00049, -0.00051], [89.9999999, -179.9999999]]) {
     for (const radiusKm of RADII_KM) {
       const q = buildQuery({ lat, lon, radiusKm });
       const [, x, y] = /Point\((-?[\d.]+) (-?[\d.]+)\)/.exec(q);
@@ -203,5 +200,5 @@ test("only the approximate place is sent: about 100 m (3 decimals) for every off
     }
   }
   // Two homes about 30 m apart send the same place.
-  assert.equal(buildQuery({ lat: 35.65861, lon: 139.74541, radiusKm: 0.5 }), buildQuery({ lat: 35.65880, lon: 139.74520, radiusKm: 0.5 }));
+  assert.equal(buildQuery({ lat: 0.45861, lon: -30.74541, radiusKm: 0.5 }), buildQuery({ lat: 0.45880, lon: -30.74520, radiusKm: 0.5 }));
 });
