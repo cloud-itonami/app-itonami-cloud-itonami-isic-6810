@@ -48,11 +48,36 @@ path to this repo:
 
 Debug builds stay as-is and do not require these vars.
 
-To build a release APK, the owner exports the four variables above in
-their own shell (values stay in that shell and are never committed),
-then runs `./scripts/build-release-apk.sh` (or
-`npm run tauri:android:build -- --release`). The built APK is stored
-under `app/src-tauri/gen/android/app/build/outputs/apk/`.
+### Verify a release APK
+
+Use the exact APK from the Gradle release output, and put Android SDK Build
+Tools (`aapt2` and `apksigner`) on `PATH`. Set `AWAI_RELEASE_CERT_SHA256` to
+the 64 hexadecimal digits of the public release certificate fingerprint
+provided by Decision in an independently approved record. Keep that record
+with the verification evidence and obtain the fingerprint before inspecting
+the APK.
+
+```sh
+./scripts/verify-release-apk.sh arm64-v8a /path/to/release.apk
+```
+
+Pass the intended ABI explicitly. The verifier requires an APK with exactly
+that native ABI, a non-debuggable manifest, and a valid signature from the
+single approved certificate. It reports the APK SHA-256 and size only after
+all checks pass. It exits unsuccessfully if the approved fingerprint is
+unavailable. Verification uses the supplied APK and the public fingerprint.
+
+## Privacy / PII boundary
+
+Owner/tenant personal data is bounded by [`docs/pii-boundary.md`](docs/pii-boundary.md):
+which record fields are permitted vs prohibited, the on-device-only
+retention window, the natural-person masking rule, and the APPI
+(個人情報保護法) boundary. That document carries an explicit
+**[CONFIRM]** gate: legal confirmation of 宅建業法 brokerage
+applicability is required before any production/live deployment. The
+guards are enforced fail-closed in `app/src/records.js` / `store.js`
+and tested in `app/test/pii-boundary.test.mjs` with synthetic fixtures
+only.
 
 ## Business bots
 
