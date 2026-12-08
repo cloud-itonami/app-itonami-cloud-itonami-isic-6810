@@ -3,8 +3,7 @@
 Generated Palantir OSDK definitions for this repository's EDN data
 (Kanji #655, Phase 2 / Wave 1, Yataverse item 880).
 
-**The `.edn` files remain canonical.** Nothing here replaces them; every `.edn`
-file in the repository is unchanged. The `.mts` files mirror them and are
+**The `.edn` files remain canonical.** The `.mts` files mirror them and are
 checked against them by `osdk/parity.mts`. Until cutover, edit the `.edn` and
 regenerate; never hand-edit the generated `.mts`. (The generated file headers
 say ".mts is canonical"; that is the generator's cutover wording, not the
@@ -17,8 +16,8 @@ is not a required check, and it grants no runtime authority. The root
 
 | Path | What |
 |---|---|
-| `ontology.mts` | `@osdk/maker` ontology: `EdnArtifactIndex` + 25 inferred object types, 25 links, create/modify actions |
-| `data/*.osdk.mts` | one typed data module per mirrored EDN data file (12), with `CANONICAL_EDN_FORMS` |
+| `ontology.mts` | `@osdk/maker` ontology: `EdnArtifactIndex` + 26 inferred object types, 26 links, create/modify actions |
+| `data/*.osdk.mts` | one typed data module per mirrored EDN data file (13), with `CANONICAL_EDN_FORMS` |
 | `index.mts` | barrel with package metadata and module list |
 | `parity.mts` | lossless EDN ↔ `.osdk.mts` parity gate, including the deferral rules and a public-repo content guard |
 | `tools/edn-parser.mts` | EDN parser vendored unchanged from the generator |
@@ -32,6 +31,11 @@ pnpm osdk:compile                   # compiles ontology.mts to osdk/ontology.jso
 ```
 
 CI runs both in `.github/workflows/osdk-parity.yml`.
+
+`node --test osdk/kyosai-s0.test.mts` checks the Japan S0 pack with synthetic
+proposal facts. The checker consumes prospective totals, including the proposed
+change. Every change to the five approved operating rules requires Decision and
+Legal review. The checker performs no enrollment, data sharing, or payments.
 
 `osdk:parity` covers the git-tracked `.edn` files only. It skips toolchain
 configs (`deps.edn`, `nbb.edn`, `bb.edn`, `cljk-origin.edn`, ...), sensitive
@@ -52,7 +56,7 @@ and cloud-itonami/app-itonami-dougaka#21: a file above 2 MiB (the generator's
 inline ceiling) gets no module and no compact `.rows.jsonl`; the gate still
 parses it and reports `DEFER`.
 
-No tracked EDN data file here is above 2 MiB (the largest is 3 KB), and no
+No tracked EDN data file here is above 2 MiB, and no
 file needs a path rule: no tracked EDN data file names a host-local absolute
 path or a GFTD/MITHRIL repository. `DEFERRAL.pathGlobs` is empty, so nothing
 is deferred.
@@ -76,5 +80,5 @@ Generated from `origin/main` at `4f07844` with the EDN-to-OSDK generator
 | `exclusions.mts` | `9c9b29340f19d196d2af26734a22fe683ef828234a2389f61711a8cd0728757c` |
 | `scan.mts` | `0c4ec6fd74f9df436ca2b03db7aac99144076fbef414fdad22de6763ca4a1fb4` |
 
-`pnpm osdk:compile` output is byte-identical to the generator's own maker
-compile (`ontology.json` sha256 `89656a48…93fd0b`).
+At the pilot baseline, `pnpm osdk:compile` output was byte-identical to the
+generator's own maker compile (`ontology.json` sha256 `89656a48…93fd0b`).

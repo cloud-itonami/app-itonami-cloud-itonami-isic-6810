@@ -541,7 +541,29 @@ export const objPhysicsCasesItem = defineObject({
   },
 });
 
-// ── Directed Links (25) ─────────────────────────────────
+// Source: jurisdictions/jpn/kyosai-s0.edn (namespace: kyosai.pack)
+export const objJpnKyosaiS0Record = defineObject({
+  apiName: "JpnKyosaiS0Record",
+  displayName: "JpnKyosaiS0 Record",
+  pluralDisplayName: "JpnKyosaiS0 Records",
+  primaryKeyPropertyApiName: "recordId",
+  titlePropertyApiName: "title",
+  properties: {
+    recordId: string, // :osdk/record-id
+    artifactId: string, // :osdk/artifact-id
+    title: string, // :osdk/title
+    kyosaiPackJurisdiction: string, // :kyosai.pack/jurisdiction
+    kyosaiPackStage: string, // :kyosai.pack/stage
+    kyosaiPackReview: string, // :kyosai.pack/review
+    kyosaiPackMutualAid: string, // :kyosai.pack/mutual-aid
+    kyosaiPackInsuranceRegulation: string, // :kyosai.pack/insurance-regulation
+    kyosaiPackHealthInformation: string, // :kyosai.pack/health-information
+    kyosaiPackBenefitTaxation: string, // :kyosai.pack/benefit-taxation
+    kyosaiPackSourcesAccessedOn: string, // :kyosai.pack/sources-accessed-on
+  },
+});
+
+// ── Directed Links (26) ─────────────────────────────────
 export const link1 = defineLink({
   apiName: "artifact-to-blueprint-record-1",
   one: { object: ednArtifactIndex, metadata: { apiName: "itemsBlueprintRecord" } },
@@ -690,6 +712,13 @@ export const link25 = defineLink({
   apiName: "artifact-to-physics-cases-item-25",
   one: { object: ednArtifactIndex, metadata: { apiName: "itemsPhysicsCasesItem" } },
   toMany: { object: objPhysicsCasesItem, metadata: { apiName: "sourceArtifact" } },
+  manyForeignKeyProperty: "artifactId",
+});
+
+export const link26 = defineLink({
+  apiName: "artifact-to-jpn-kyosai-s0-record-26",
+  one: { object: ednArtifactIndex, metadata: { apiName: "itemsJpnKyosaiS0Record" } },
+  toMany: { object: objJpnKyosaiS0Record, metadata: { apiName: "sourceArtifact" } },
   manyForeignKeyProperty: "artifactId",
 });
 
@@ -974,4 +1003,15 @@ export const modifyPhysicsCasesItem = defineModifyObjectAction({
   objectType: objPhysicsCasesItem,
   apiName: "modify-physics-cases-item",
   displayName: "Modify Physics :cases Item",
+});
+export const createJpnKyosaiS0Record = defineCreateObjectAction({
+  objectType: objJpnKyosaiS0Record,
+  apiName: "create-jpn-kyosai-s0-record",
+  displayName: "Create JpnKyosaiS0 Record",
+  primaryKeyOption: "userInput",
+});
+export const modifyJpnKyosaiS0Record = defineModifyObjectAction({
+  objectType: objJpnKyosaiS0Record,
+  apiName: "modify-jpn-kyosai-s0-record",
+  displayName: "Modify JpnKyosaiS0 Record",
 });
