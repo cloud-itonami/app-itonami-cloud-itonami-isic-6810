@@ -9,10 +9,11 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { delimiter, dirname, join, resolve } from "node:path";
 import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { runHygieneCheck } from "./check-hygiene.mts";
 import {
   buildMinimalNbbEdn,
   isEphemeralProofBase,
@@ -34,6 +35,7 @@ import {
 
 const SCRIPTS_DIR = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(SCRIPTS_DIR, "..");
+const PERSISTENT_TEST_BASE = isEphemeralProofBase(REPO_ROOT) ? homedir() : REPO_ROOT;
 
 function writeExecutableNodeScript(filePath: string, body: string): void {
   writeFileSync(filePath, `#!/usr/bin/env node\n${body}\n`, { encoding: "utf8", mode: 0o755 });
@@ -272,7 +274,7 @@ describe("proof-standalone.mts", () => {
     assert.equal(ephemeralRes.status, 1);
     assert.match(ephemeralRes.stderr, /is ephemeral; use a persistent dir/);
 
-    const persistentRoot = mkdtempSync(join(REPO_ROOT, ".proof-test-"));
+    const persistentRoot = mkdtempSync(join(PERSISTENT_TEST_BASE, ".proof-test-"));
     try {
       const proofBase = join(persistentRoot, "proof");
       const missingKbbRes = spawnSync(
@@ -296,7 +298,7 @@ describe("proof-standalone.mts", () => {
   });
 
   test("runs full deterministic proof against local git repo and catches run-to-run drift", () => {
-    const persistentRoot = mkdtempSync(join(REPO_ROOT, ".proof-test-"));
+    const persistentRoot = mkdtempSync(join(PERSISTENT_TEST_BASE, ".proof-test-"));
     try {
       const originRepo = join(persistentRoot, "origin-repo");
       const kotobaHome = join(persistentRoot, "kotoba");
@@ -406,13 +408,21 @@ describe("proof-standalone.mts", () => {
   });
 });
 
-describe("Canonical Zero-.sh repository invariant", () => {
-  test("repository tracks zero .sh files", () => {
+describe("Canonical Zero-.sh / Zero-.mjs / pnpm hygiene invariant", () => {
+  test("repository tracks zero .sh files and passes check-hygiene.mts", async () => {
     const trackedSh = execFileSync("git", ["-C", REPO_ROOT, "ls-files", "--", "*.sh"], {
       encoding: "utf8",
     })
       .split(/\r?\n/)
       .filter(Boolean);
     assert.deepEqual(trackedSh, []);
+
+    const report = await runHygieneCheck(REPO_ROOT);
+    assert.equal(report.ok, true, JSON.stringify(report.errors));
+    assert.deepEqual(report.shFiles, []);
+    assert.deepEqual(report.mjsFiles, []);
+    assert.deepEqual(report.badLocks, []);
+    assert.deepEqual(report.legacyToolCalls, []);
+    assert.ok(report.pnpmLocks.includes("pnpm-lock.yaml"));
   });
 });

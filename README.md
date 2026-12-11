@@ -76,7 +76,7 @@ retention window, the natural-person masking rule, and the APPI
 **[CONFIRM]** gate: legal confirmation of 宅建業法 brokerage
 applicability is required before any production/live deployment. The
 guards are enforced fail-closed in `app/src/records.js` / `store.js`
-and tested in `app/test/pii-boundary.test.mjs` with synthetic fixtures
+and tested in `app/test/pii-boundary.test.mts` with synthetic fixtures
 only.
 
 ## Business bots

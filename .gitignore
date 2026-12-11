@@ -6,6 +6,7 @@
 *.keystore
 release.jks
 
-# OSDK (Kanji #655 dual-maintenance): pnpm install output and compiled IR
+# OSDK: pnpm install output and compiled SDK dist artifacts
 node_modules/
-osdk/ontology.json
+osdk/sdk/dist/
+osdk/schema-lock.json

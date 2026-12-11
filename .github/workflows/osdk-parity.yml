@@ -26,15 +26,21 @@ jobs:
         with:
           node-version: '24'
           cache: pnpm
+      - name: Repository hygiene (zero .sh/.mjs, pnpm lockfile)
+        run: pnpm run hygiene
       - name: EDN <-> .osdk.mts lossless parity
         run: pnpm osdk:parity
-      - name: Install @osdk/maker
+      - name: Install Palantir OSDK dependencies
         run: pnpm install --frozen-lockfile
       - name: Compile ontology.mts with @osdk/maker
         run: pnpm osdk:compile
+      - name: Verify deterministic @osdk/generator SDK & manifest
+        run: pnpm run osdk:check
       - name: Typecheck TypeScript modules (.mts)
         run: pnpm run typecheck
       - name: Run Node 24 OSDK and script tests
         run: pnpm run test
+      - name: Run app build and tests
+        run: pnpm run test:app
       - name: Run verify-release-apk fixture suite
         run: pnpm run verify:apk:test

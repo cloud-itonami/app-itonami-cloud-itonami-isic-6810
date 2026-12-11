@@ -14,6 +14,12 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["scripts/**/*.mts", "osdk/**/*.mts"],
-  "exclude": ["node_modules", "app"]
+  "include": [
+    "scripts/**/*.mts",
+    "osdk/**/*.mts",
+    "app/scripts/**/*.mts",
+    "app/test/**/*.mts",
+    "app/types/**/*.d.ts"
+  ],
+  "exclude": ["node_modules", "app/node_modules", "app/dist", "osdk/sdk"]
 }

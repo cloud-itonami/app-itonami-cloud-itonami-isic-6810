@@ -17,6 +17,11 @@ is not a required check, and it grants no runtime authority. The root
 | Path | What |
 |---|---|
 | `ontology.mts` | `@osdk/maker` ontology: `EdnArtifactIndex` + 26 inferred object types, 26 links, create/modify actions |
+| `ontology.json` | Compiled `@osdk/maker` ontology IR (checked for byte-for-byte determinism) |
+| `generate-sdk.mts` | Deterministic `@osdk/maker@0.94.0` + `@osdk/generator@2.95.0` SDK & manifest generator/verifier |
+| `sdk/**` | Generated Palantir Foundry TypeScript SDK (`@osdk/generator@2.95.0`) |
+| `sdk-manifest.json` | Deterministic manifest with exact `ontologySha256` and `sdkTreeSha256` |
+| `conformance.test.mts` | Generated SDK determinism/export checks and typed `@osdk/client@2.95.0` `VALIDATE_ONLY -> VALIDATE_AND_EXECUTE` conformance suite |
 | `data/*.osdk.mts` | one typed data module per mirrored EDN data file (13), with `CANONICAL_EDN_FORMS` |
 | `index.mts` | barrel with package metadata and module list |
 | `parity.mts` | lossless EDN ↔ `.osdk.mts` parity gate, including the deferral rules and a public-repo content guard |
@@ -25,9 +30,13 @@ is not a required check, and it grants no runtime authority. The root
 ## Commands
 
 ```sh
+pnpm run hygiene                    # asserts 0 .sh, 0 .mjs, 0 forbidden lockfiles, pnpm-lock.yaml present
 pnpm osdk:parity                    # no install needed (Node >= 22.18); exits 1 on any drift
-pnpm install --frozen-lockfile      # only for osdk:compile (@osdk/maker 0.94.0)
-pnpm osdk:compile                   # compiles ontology.mts to osdk/ontology.json (gitignored)
+pnpm install --frozen-lockfile      # installs @osdk/maker 0.94.0 + @osdk/generator 2.95.0 + @osdk/client 2.95.0
+pnpm osdk:compile                   # compiles ontology.mts to osdk/ontology.json
+pnpm run osdk:generate              # regenerates ontology.json, sdk/**, sdk-manifest.json and compiles sdk/dist
+pnpm run osdk:check                 # proves isolated determinism and byte-for-byte match against checked-in artifacts
+pnpm run check                      # full gate: hygiene, parity, compile, osdk:check, typecheck, test, test:app, verify:apk:test
 ```
 
 CI runs both in `.github/workflows/osdk-parity.yml`.
