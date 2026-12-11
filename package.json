@@ -8,9 +8,20 @@
   },
   "scripts": {
     "osdk:parity": "node osdk/parity.mts",
-    "osdk:compile": "maker -i osdk/ontology.mts -o osdk/ontology.json"
+    "osdk:compile": "maker -i osdk/ontology.mts -o osdk/ontology.json",
+    "typecheck": "tsc --noEmit",
+    "test:osdk": "node --test osdk/*.test.mts",
+    "test:scripts": "node --test scripts/*.test.mts",
+    "test": "node --test osdk/*.test.mts scripts/*.test.mts",
+    "verify:apk": "node scripts/verify-release-apk.mts",
+    "verify:apk:test": "node scripts/test-verify-release-apk.mts",
+    "setup": "node scripts/setup.mts",
+    "proof:standalone": "node scripts/proof-standalone.mts",
+    "check": "pnpm run typecheck && pnpm run osdk:parity && pnpm run osdk:compile && pnpm run test && pnpm run verify:apk:test"
   },
   "devDependencies": {
-    "@osdk/maker": "0.94.0"
+    "@osdk/maker": "0.94.0",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
   }
 }

@@ -32,3 +32,9 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Compile ontology.mts with @osdk/maker
         run: pnpm osdk:compile
+      - name: Typecheck TypeScript modules (.mts)
+        run: pnpm run typecheck
+      - name: Run Node 24 OSDK and script tests
+        run: pnpm run test
+      - name: Run verify-release-apk fixture suite
+        run: pnpm run verify:apk:test
