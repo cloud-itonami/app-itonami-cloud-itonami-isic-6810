@@ -12,7 +12,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const catalog = readDef(await readFile(resolve(root, "../src/realty/facts.cljk"), "utf8"), "catalog");
 const t0 = "2026-11-18T00:00:00.000Z";
 const t1 = "2026-11-18T01:00:00.000Z";
-const base = { jurisdiction: "jpn", kind: "land", address: "東京都港区芝公園四丁目", parcel: "4-2", areaM2: "1200.5", lat: "35.6586", lon: "139.7454",
+const base = { jurisdiction: "jpn", kind: "land", address: "合成フィクスチャ地番", parcel: "4-2", areaM2: "1200.5", lat: "0.4586", lon: "-30.7454",
   rights: [{ type: "ownership", holder: "株式会社テスト", share: "1/1", since: "2020-04-01" }, { type: "ownership", holder: "" }] };
 
 test("the EDN reader reads realty.facts as data and refuses what it cannot represent", () => {
