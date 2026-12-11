@@ -58,7 +58,7 @@ with the verification evidence and obtain the fingerprint before inspecting
 the APK.
 
 ```sh
-./scripts/verify-release-apk.sh arm64-v8a /path/to/release.apk
+node scripts/verify-release-apk.mts arm64-v8a /path/to/release.apk
 ```
 
 Pass the intended ABI explicitly. The verifier requires an APK with exactly
@@ -146,7 +146,7 @@ a clean closing proposal still always routes to a human.
 ## Run
 
 ```bash
-./scripts/setup.sh   # one-command standalone: resolve deps -> seed (in-memory) -> demo
+node scripts/setup.mts   # one-command standalone: resolve deps -> seed (in-memory) -> demo
 kbb -M:dev:run     # walk one clean closing + one HARD-hold case through the actor
 kbb -M:dev:physai-test  # kbb test suite: 80 tests (see below)
 kbb -M:lint        # clj-kondo (errors fail; CI mirrors this)
@@ -194,7 +194,7 @@ See [`docs/operator-quickstart.md`](docs/operator-quickstart.md) for the
 - **kbb's implicit-stdlib bootstrap fails on a fresh kotoba checkout.**
   `bin/kbb`'s `stdlib_tail` tries to clone deleted
   `kotoba-lang/text.git` (via `kotoba-library-import`'s transitive).
-  Workaround used in `scripts/setup.sh` and in the proof logs:
+  Workaround used in `scripts/setup.mts` and in the proof logs:
   `KBB_NO_STDLIB=1` with a minimal `KBB_HOME` whose `nbb.edn` names
   `kotoba.lang.text` as a git coordinate.
 - **NOT FOR SALE.** This repo is not for sale and has no checkout /
