@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6810
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.isic6810realestateagency.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6810")
+  (:iri-base "https://itonami.cloud/ns/isic-6810-real-estate-agency#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :isic-6810-real-estate-agency/PropertyListing
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6810-real-estate-agency/listingId)
+    (:required [:isic-6810-real-estate-agency/listingId :isic-6810-real-estate-agency/propertyAddress :isic-6810-real-estate-agency/listingType :isic-6810-real-estate-agency/askingPrice :isic-6810-real-estate-agency/listedAt :isic-6810-real-estate-agency/disclosureChecklistComplete :isic-6810-real-estate-agency/status])
+    (:invariant "Every Realtor-LLM action must be evaluated against at least one active RealtorGovernorPolicy before execution; no closing may proceed withou")
+    (:meaning "governor"))
+
+  (class :isic-6810-real-estate-agency/ClosingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6810-real-estate-agency/closingId)
+    (:required [:isic-6810-real-estate-agency/closingId :isic-6810-real-estate-agency/settlementDate :isic-6810-real-estate-agency/finalSalePrice :isic-6810-real-estate-agency/titleTransferStatus :isic-6810-real-estate-agency/complianceCheckpointsPassed :isic-6810-real-estate-agency/closingActorId :isic-6810-real-estate-agency/listingId :isic-6810-real-estate-agency/sourceId])
+    (:invariant "The Realtor-LLM may draft disclosure checklists and normalize listing intake but must not assert land-registry authority; all title-transfer")
+    (:meaning "actor"))
+
+  (class :isic-6810-real-estate-agency/LeaseAgreement
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6810-real-estate-agency/leaseId)
+    (:required [:isic-6810-real-estate-agency/leaseId :isic-6810-real-estate-agency/tenantName :isic-6810-real-estate-agency/monthlyRent :isic-6810-real-estate-agency/leaseStart :isic-6810-real-estate-agency/leaseEnd :isic-6810-real-estate-agency/tenancyProtectionVerified :isic-6810-real-estate-agency/listingId :isic-6810-real-estate-agency/policyId])
+    (:invariant "A listing cannot transition to 'closed' status unless disclosureChecklistComplete is true and at least one linked ClosingRecord exists with")
+    (:meaning "domain-entity"))
+
+  (class :isic-6810-real-estate-agency/RealtorGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6810-real-estate-agency/policyId)
+    (:required [:isic-6810-real-estate-agency/policyId :isic-6810-real-estate-agency/policyCategory :isic-6810-real-estate-agency/thresholdValue :isic-6810-real-estate-agency/enforcementLevel :isic-6810-real-estate-agency/effectiveFrom :isic-6810-real-estate-agency/active])
+    (:invariant "A lease agreement must have tenancyProtectionVerified set to true before its leaseStart date; any lease lacking verification must be flagged")
+    (:meaning "domain-entity"))
+
+  (class :isic-6810-real-estate-agency/LandRegistrySource
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6810-real-estate-agency/sourceId)
+    (:required [:isic-6810-real-estate-agency/sourceId :isic-6810-real-estate-agency/registryName :isic-6810-real-estate-agency/jurisdictionCode :isic-6810-real-estate-agency/officialAuthority :isic-6810-real-estate-agency/lastSyncedAt :isic-6810-real-estate-agency/reliabilityScore])
+    (:invariant "Audit entries are append-only and immutable; once recordedAt is set, no property of the entry may be modified, ensuring a tamper-evident gov")
+    (:meaning "audit-trail"))
+
+  (class :isic-6810-real-estate-agency/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isic-6810-real-estate-agency/entryId)
+    (:required [:isic-6810-real-estate-agency/entryId :isic-6810-real-estate-agency/actorId :isic-6810-real-estate-agency/actionType :isic-6810-real-estate-agency/targetEntityId :isic-6810-real-estate-agency/recordedAt :isic-6810-real-estate-agency/governorApproved :isic-6810-real-estate-agency/policyId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit trail entry recording a governed action taken by the Realtor-LLM or RealtorGovernor, ensuring transparency and accountability for every real-estate transaction d"))
+
+  (relation :isic-6810-real-estate-agency/listingToClosing
+    (:from :isic-6810-real-estate-agency/PropertyListing)
+    (:to :isic-6810-real-estate-agency/ClosingRecord)
+    (:foreign-key :isic-6810-real-estate-agency/listingId))
+
+  (relation :isic-6810-real-estate-agency/listingToLease
+    (:from :isic-6810-real-estate-agency/PropertyListing)
+    (:to :isic-6810-real-estate-agency/LeaseAgreement)
+    (:foreign-key :isic-6810-real-estate-agency/listingId))
+
+  (relation :isic-6810-real-estate-agency/policyToAuditEntry
+    (:from :isic-6810-real-estate-agency/RealtorGovernorPolicy)
+    (:to :isic-6810-real-estate-agency/AuditLedgerEntry)
+    (:foreign-key :isic-6810-real-estate-agency/policyId))
+
+  (relation :isic-6810-real-estate-agency/registrySourceToClosing
+    (:from :isic-6810-real-estate-agency/LandRegistrySource)
+    (:to :isic-6810-real-estate-agency/ClosingRecord)
+    (:foreign-key :isic-6810-real-estate-agency/sourceId))
+
+  (relation :isic-6810-real-estate-agency/policyToLease
+    (:from :isic-6810-real-estate-agency/RealtorGovernorPolicy)
+    (:to :isic-6810-real-estate-agency/LeaseAgreement)
+    (:foreign-key :isic-6810-real-estate-agency/policyId))
+
+  (cross-relation :isic-6810-real-estate-agency/isic6810RealEstateAgencyToRepositoryAnchor
+    (:from :isic-6810-real-estate-agency/PropertyListing)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :isic-6810-real-estate-agency/repositoryAnchorId))
+
+  (cross-relation :isic-6810-real-estate-agency/isic6810RealEstateAgencyToCanonicalParent
+    (:from :isic-6810-real-estate-agency/PropertyListing)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :isic-6810-real-estate-agency/canonicalTargetId))
+
+  (action :isic-6810-real-estate-agency/create-property-listing
+    (:target :isic-6810-real-estate-agency/PropertyListing)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new property listing record from intake data, triggering the Realtor-LLM disclosure checklist generation and flagging any thin KYC files."))
+
+  (action :isic-6810-real-estate-agency/execute-title-transfer
+    (:target :isic-6810-real-estate-agency/ClosingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a title-transfer execution against the official land-registry source, validating authority and recording compliance checkpoints."))
+
+  (action :isic-6810-real-estate-agency/approve-governor-policy
+    (:target :isic-6810-real-estate-agency/RealtorGovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates or deactivates a RealtorGovernor policy, controlling which Realtor-LLM actions are permitted under current governance rules."))
+
+  (action :isic-6810-real-estate-agency/record-audit-entry
+    (:target :isic-6810-real-estate-agency/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger capturing a governed action, its actor, target entity, and governor approval status."))
+
+  (action :isic-6810-real-estate-agency/sync-land-registry-source
+    (:target :isic-6810-real-estate-agency/LandRegistrySource)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a data synchronization against an official land-registry source, updating the lastSyncedAt timestamp and recomputing the reliability score."))
+
+)
