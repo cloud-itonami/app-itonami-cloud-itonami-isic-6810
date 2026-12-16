@@ -1,0 +1,56 @@
+{
+  "schema": "awai-repo-ci.v1",
+  "image": "awai-ci-node24:20261216",
+  "jobs": [
+    {
+      "id": "parity",
+      "steps": [
+        {
+          "id": "repository-hygiene-zero-.sh-.mjs-pnpm-lockfile",
+          "run": "pnpm run hygiene",
+          "timeoutSec": 900
+        },
+        {
+          "id": "edn---.osdk.mts-lossless-parity",
+          "run": "pnpm osdk:parity",
+          "timeoutSec": 900
+        },
+        {
+          "id": "install-palantir-osdk-dependencies",
+          "run": "pnpm install --frozen-lockfile",
+          "timeoutSec": 900
+        },
+        {
+          "id": "compile-ontology.mts-with-osdk-maker",
+          "run": "pnpm osdk:compile",
+          "timeoutSec": 900
+        },
+        {
+          "id": "verify-deterministic-osdk-generator-sdk-manifest",
+          "run": "pnpm run osdk:check",
+          "timeoutSec": 900
+        },
+        {
+          "id": "typecheck-typescript-modules-.mts",
+          "run": "pnpm run typecheck",
+          "timeoutSec": 900
+        },
+        {
+          "id": "run-node-24-osdk-and-script-tests",
+          "run": "pnpm run test",
+          "timeoutSec": 900
+        },
+        {
+          "id": "run-app-build-and-tests",
+          "run": "pnpm run test:app",
+          "timeoutSec": 900
+        },
+        {
+          "id": "run-verify-release-apk-fixture-suite",
+          "run": "pnpm run verify:apk:test",
+          "timeoutSec": 900
+        }
+      ]
+    }
+  ]
+}
