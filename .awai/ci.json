@@ -16,11 +16,6 @@
           "timeoutSec": 900
         },
         {
-          "id": "install-palantir-osdk-dependencies",
-          "run": "pnpm install --frozen-lockfile",
-          "timeoutSec": 900
-        },
-        {
           "id": "compile-ontology.mts-with-osdk-maker",
           "run": "pnpm osdk:compile",
           "timeoutSec": 900
@@ -50,6 +45,9 @@
           "run": "pnpm run verify:apk:test",
           "timeoutSec": 900
         }
+      ],
+      "install": [
+        "pnpm install --frozen-lockfile"
       ]
     }
   ]
