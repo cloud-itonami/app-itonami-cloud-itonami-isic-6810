@@ -19,8 +19,8 @@ export async function disabledFeatures(file: URL = new URL('../disabled-features
 }
 
 export function disclosurePages(d: DescriptorLike = descriptor): string[] {
-  return [...new Set(d.operations.map((op) => op.disclosure?.['foreign-info-url']).filter(Boolean)
-    .map((url: string) => { const u = new URL(url); u.hash = ''; return u.href; }))];
+  return [...new Set(d.operations.map((op) => op.disclosure?.['foreign-info-url']).filter((u): u is string => Boolean(u))
+    .map((url) => { const u = new URL(url); u.hash = ''; return u.href; }))];
 }
 
 export async function deployAllowed({ fetchImpl = globalThis.fetch as FetchImpl, features, pages = disclosurePages() }: { fetchImpl?: FetchImpl; features?: DisabledFeature[]; pages?: string[] } = {}): Promise<{ ok: boolean; reasons: string[] }> {

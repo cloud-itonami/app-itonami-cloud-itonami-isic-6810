@@ -13,7 +13,7 @@ import { buildQuery, lookupUrl, parseResults, lookupOperation, createLookup, dec
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 interface DescriptorLike { profile?: string; operations: Array<Record<string, unknown> & { capability: string; consent?: string; endpoint?: unknown; discovery?: unknown; disclosure?: Record<string, unknown> }>; "local-state": { adapter: string }; [key: string]: unknown }
-interface TauriConfLike { identifier?: string; app?: { security?: { csp?: string } } }
+interface TauriConfLike { identifier?: string; app: { security: { csp: string } } }
 const read = (p: string): Promise<string> => readFile(resolve(root, p), "utf8");
 const descriptor = JSON.parse(await read("src/descriptor.json")) as DescriptorLike;
 const fileRoot = root;
@@ -45,7 +45,7 @@ test("negative controls: the canonical runtime refuses the lookup without a comp
   for (const field of ["recipient", "country", "data", "purpose", "frequency", "withdrawal", "foreign-info-url"]) {
     const { [field]: _gone, ...disclosure } = op.disclosure;
     const problems = runtime.clientRuntimeProblems({ ...descriptor, operations: [{ ...op, disclosure }] }, capabilities, []);
-    assert.ok(problems.some((p) => p.error === "invalid-disclosure"), field);
+    assert.ok((problems as Array<{ error?: string }>).some((p) => p.error === "invalid-disclosure"), field);
   }
 });
 
@@ -73,7 +73,7 @@ test("the guest is one self-contained document, pinned and verified by the canon
   const scripts = [...host.guest.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   assert.equal(scripts.length, 1);
   const html = await read("dist/index.html");
-  const hash = (t) => `'sha256-${createHash("sha256").update(t, "utf8").digest("base64")}'`;
+  const hash = (t: string): string => `'sha256-${createHash("sha256").update(t, "utf8").digest("base64")}'`;
   assert.ok(html.includes(hash(scripts[0][2])), "the guest script is admitted by hash");
   assert.ok(!/<link\b|<script\b[^>]*\bsrc=/i.test(host.guest), "the guest loads no file");
   assert.equal(host.foreignInfo, "https://disclosures.awai.network/network.itonami.registry/foreign-info.html");
@@ -119,15 +119,15 @@ test("results are grouped per place and natural persons are not named", () => {
 // A stand-in for the trusted consent host. A script can only deny: Allow
 // counts only after a trusted press, which a test cannot make.
 function denyingConsentHost(): { handle: unknown; seen: boolean[] } {
-  const listeners = new Map();
-  const seen = [];
+  const listeners = new Map<string, (e: unknown) => void>();
+  const seen: boolean[] = [];
   const node = (tag: string): Record<string, unknown> => {
-    const el: Record<string, unknown> & { append: (...c: unknown[]) => unknown[]; setAttribute: (k: string, v: string) => void; focus: () => void; remove: () => void; showModal: () => void; close: () => void } = {
+    const el: { [key: string]: unknown; children: unknown[]; attributes: Record<string, unknown>; textContent: string; append: (...c: unknown[]) => number; setAttribute: (k: string, v: string) => void; addEventListener: (type: string, fn: (e: unknown) => void) => void; focus: () => void; remove: () => void; showModal: () => void; close: () => void } = {
       tag, children: [], attributes: {}, disabled: false, open: false, textContent: "", isConnected: true,
-      append: (...c) => el.children.push(...c), setAttribute: (k, v) => { el.attributes[k] = v; },
-      addEventListener: (type, fn) => listeners.set(`${tag}:${el.textContent || type}:${type}`, fn),
+      append: (...c: unknown[]) => el.children.push(...c), setAttribute: (k: string, v: string) => { el.attributes[k] = v; },
+      addEventListener: (type: string, fn: (e: unknown) => void) => listeners.set(`${tag}:${el.textContent || type}:${type}`, fn),
       focus() {}, remove() { el.isConnected = false; },
-      showModal() { el.open = true; seen.push(true); queueMicrotask(() => listeners.get("button:許可しない:click")({})); },
+      showModal() { el.open = true; seen.push(true); queueMicrotask(() => listeners.get("button:許可しない:click")?.({})); },
       close() { el.open = false; },
     };
     return el;
@@ -142,7 +142,7 @@ function denyingConsentHost(): { handle: unknown; seen: boolean[] } {
 test("denying the lookup sends no request", async () => {
   const calls: string[] = [];
   const originalFetch = globalThis.fetch;
-  globalThis.fetch = async (input: unknown) => { calls.push(String((input as { url?: unknown } | string)?.url ?? input)); return new Response("{}"); };
+  globalThis.fetch = async (input: unknown) => { calls.push(String(typeof input === "string" ? input : ((input as { url?: unknown }).url ?? input))); return new Response("{}"); };
   try {
     const host = denyingConsentHost();
     const broker = runtime.createClientOperationBroker({ runtime: descriptor, requestedCapabilities: capabilities, approvedOperations: [op],
@@ -196,7 +196,7 @@ test("only the approximate place is sent: about 100 m (3 decimals) for every off
   for (const [lat, lon] of [[0.458612345, -30.745412345], [-0.8567844, -31.213108], [0.00049, -0.00051], [89.9999999, -179.9999999]] as Array<[number, number]>) {
     for (const radiusKm of RADII_KM) {
       const q = buildQuery({ lat, lon, radiusKm });
-      const [, x, y] = /Point\((-?[\d.]+) (-?[\d.]+)\)/.exec(q);
+      const pointMatch = /Point\((-?[\d.]+) (-?[\d.]+)\)/.exec(q); assert.ok(pointMatch, q); const x = pointMatch[1]; const y = pointMatch[2];
       for (const v of [x, y]) assert.ok(!v.includes(".") || v.split(".")[1].length <= 3, `${v} in ${q}`);
       assert.ok(Math.abs(Number(y) - lat) <= 0.0005 + 1e-12 && Math.abs(Number(x) - lon) <= 0.0005 + 1e-12);
     }

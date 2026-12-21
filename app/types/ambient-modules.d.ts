@@ -73,10 +73,21 @@ declare module "*/dist/kotoba-client-runtime.js" {
 declare module "*/dist/lookup.js" {
   export interface LookupOperationDescriptor {
     capability: string;
+    service: string;
+    operation: string;
     consent: string;
     endpoint: unknown;
     "data-categories": string[];
     "redirect-origins"?: unknown;
+    disclosure: {
+      recipient: string;
+      country: string;
+      data: string[];
+      note: string;
+      withdrawal: string;
+      "foreign-info-url": string;
+      [key: string]: unknown;
+    };
     [key: string]: unknown;
   }
   export interface LookupOwner {
@@ -112,10 +123,21 @@ declare module "*/dist/lookup.js" {
 declare module "*/src/lookup.js" {
   export interface LookupOperationDescriptor {
     capability: string;
+    service: string;
+    operation: string;
     consent: string;
     endpoint: unknown;
     "data-categories": string[];
     "redirect-origins"?: unknown;
+    disclosure: {
+      recipient: string;
+      country: string;
+      data: string[];
+      note: string;
+      withdrawal: string;
+      "foreign-info-url": string;
+      [key: string]: unknown;
+    };
     [key: string]: unknown;
   }
   export interface LookupOwner {
@@ -242,4 +264,16 @@ declare module "*/src/guest-form.js" {
   export function bindForm(form: unknown, handler: (values: Record<string, unknown>, form: unknown) => void): () => void;
   export function formValues(form: unknown): Record<string, unknown>;
   export function isSingleLineInput(el: unknown): boolean;
+}
+
+declare module "*/dist/host-data.js" {
+  export interface HostData {
+    descriptor: unknown;
+    artifact: { revision: string; sha256: string; "max-bytes": number };
+    guest: string;
+    foreignInfo: string;
+    [key: string]: unknown;
+  }
+  const host: HostData;
+  export default host;
 }

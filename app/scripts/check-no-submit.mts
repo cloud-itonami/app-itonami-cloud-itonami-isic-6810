@@ -7,7 +7,7 @@
  * bindForm (src/form.js) and <button type="button" data-submit> instead.
  */
 export function checkNoSubmit(text: string, what: string): void {
-  const rules = [
+  const rules: Array<[RegExp, string]> = [
     [/addEventListener\(\s*["'`]submit["'`]/, "a submit listener"],
     [/\bonsubmit\s*=/, "an onsubmit handler"],
     [/\.requestSubmit\s*\(/, "requestSubmit()"],

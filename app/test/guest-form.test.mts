@@ -15,15 +15,15 @@ function el(tagName: string, props: { attrs?: Record<string, string>; [key: stri
   const attrs = new Map(Object.entries(props.attrs ?? {}));
   const node: ElLike & Record<string, unknown> = { tagName: tagName.toUpperCase(), disabled: false, ...props,
     getAttribute: (k: string) => (attrs.has(k) ? attrs.get(k) ?? null : null), setAttribute: (k: string, v: string) => { attrs.set(k, String(v)); if (k === "type") (node as Record<string, unknown>).type = String(v); },
-    closest: (sel: string) => (sel === "[data-submit]" && attrs.has("data-submit") ? node : null) };
+    closest: (sel: string) => (sel === "[data-submit]" && attrs.has("data-submit") ? node : null) } as unknown as ElLike;
   if (attrs.has("type")) node.type = attrs.get("type");
   return node;
 }
 function fakeForm(controls: ElLike[], { valid = true }: { valid?: boolean } = {}): Record<string, unknown> & { fire: (type: string, event?: Record<string, unknown>) => Record<string, unknown>; listeners: Map<string, (e: Record<string, unknown>) => void> } {
   const listeners = new Map<string, (e: Record<string, unknown>) => void>();
   const form = {
-    elements: controls, querySelectorAll: () => controls.filter((c) => ["BUTTON", "INPUT"].includes(c.tagName)),
-    contains: (n) => controls.includes(n), reportValidity: () => valid,
+    elements: controls, querySelectorAll: () => controls.filter((c: ElLike) => ["BUTTON", "INPUT"].includes(String(c.tagName))),
+    contains: (n: ElLike) => controls.includes(n), reportValidity: () => valid,
     addEventListener: (t: string, f: (e: Record<string, unknown>) => void) => listeners.set(t, f), removeEventListener: (t: string) => listeners.delete(t),
     fire(type: string, event: Record<string, unknown> = {}) { const e: Record<string, unknown> = { defaultPrevented: false, preventDefault() { e.defaultPrevented = true; }, ...event }; listeners.get(type)?.(e); return e; },
     listeners,

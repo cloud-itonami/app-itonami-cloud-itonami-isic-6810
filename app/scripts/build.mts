@@ -31,7 +31,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const out = resolve(root, "dist");
 const meta = JSON.parse(await readFile(resolve(root, "package.json"), "utf8")) as PackageMeta;
 const app = meta.itonami;
-const sha = (bytes: Buffer | string): string => createHash("sha256").update(bytes).digest("hex");
+const sha = (bytes: Uint8Array | Buffer | string): string => createHash("sha256").update(bytes).digest("hex");
 
 const pins = JSON.parse(await readFile(resolve(root, "vendor/PINS.json"), "utf8")) as RuntimePins;
 for (const [name, digest] of Object.entries(pins.files)) {
