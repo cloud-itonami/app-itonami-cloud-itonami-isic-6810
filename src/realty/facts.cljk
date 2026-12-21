@@ -26,6 +26,7 @@
           :legal-basis "不動産登記法 (Real Property Registration Act)"
           :national-spec "登記・供託オンライン申請システム"
           :provenance "https://www.moj.go.jp/MINJI/"
+          :kyosai-s0-pack "jurisdictions/jpn/kyosai-s0.edn"
           ;; PROVISIONAL (JUN-980): the authority and gates below are a first
           ;; modelling from the registration structure of 不動産登記法, NOT yet
           ;; reviewed by a licensed professional in this jurisdiction. Per the

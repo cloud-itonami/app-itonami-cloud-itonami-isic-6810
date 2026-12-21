@@ -2,3 +2,11 @@
 /target/
 /out/
 .nbb/
+*.jks
+*.keystore
+release.jks
+
+# OSDK: pnpm install output and compiled SDK dist artifacts
+node_modules/
+osdk/sdk/dist/
+osdk/schema-lock.json

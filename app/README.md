@@ -33,7 +33,7 @@ signs nothing, and moves no money (AWAI-350 boundary). Every record is marked
 - **Jurisdiction procedure**: authority, legal basis, filing route, source URL,
   the human steps the app never performs (`:human-gates`), and the required
   documents as a checklist. All of it comes from `src/realty/facts.cljk`, read
-  at build time by a small EDN reader (`scripts/edn.mjs`). The app carries no
+  at build time by a small EDN reader (`scripts/edn.mts`). The app carries no
   second copy; `release.json` pins the digest of the facts file it was built
   from. A jurisdiction without an entry shows no procedure rather than a guess.
 - **Ownership lookup**: for a record with coordinates, the app asks Wikidata for
@@ -86,9 +86,9 @@ session.
 ## Build and test
 
 ```bash
-npm ci
-npm test            # builds dist/ and runs the node tests
-npm run build:android   # APK (aarch64); needs Android SDK 37, NDK 27.0.12077973, JDK 21
+pnpm install --frozen-lockfile
+pnpm test            # builds dist/ and runs the node tests
+pnpm run build:android   # APK (aarch64); needs Android SDK 37, NDK 27.0.12077973, JDK 21
 ```
 
 `dist/` is the whole app: static files only, no server, no bundler.

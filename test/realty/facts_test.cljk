@@ -54,3 +54,9 @@
 (deftest gates-stay-empty-for-jurisdictions-without-an-entry
   (is (= #{} (facts/human-gates "ATL")))
   (is (nil? (facts/actuation-authority "ATL"))))
+
+(deftest kyosai-s0-pack-is-japan-only
+  (is (= "jurisdictions/jpn/kyosai-s0.edn"
+         (:kyosai-s0-pack (facts/spec-basis "JPN"))))
+  (is (= ["JPN"] (filter #(:kyosai-s0-pack (facts/spec-basis %)) (keys facts/catalog))))
+  (is (nil? (:kyosai-s0-pack (facts/spec-basis "ATL")))))

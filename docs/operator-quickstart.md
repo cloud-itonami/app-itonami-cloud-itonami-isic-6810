@@ -13,7 +13,7 @@ Get the Community Real-Estate Agency running locally in under 5 minutes.
 
 - **Java** (21+) and **Clojure CLI** (≥1.11) — [install](https://clojure.org/guides/install_clojure) (`clojure -Spath` must resolve; `/usr/bin/java` stub on macOS needs `JAVA_HOME=/opt/homebrew/opt/openjdk`)
 - **Git** — clone this repository
-- **kbb** — the JVM-free test/demo runner (`bin/kbb` in `kotoba-lang/kotoba`, engine `kotoba-lang/org-babashka-nbb`); see `scripts/setup.sh`
+- **kbb** — the JVM-free test/demo runner (`bin/kbb` in `kotoba-lang/kotoba`, engine `kotoba-lang/org-babashka-nbb`); see `scripts/setup.mts`
 - **langgraph** — a git coordinate in `deps.edn` (`io.github.kotoba-lang/langgraph` → `https://github.com/kotoba-lang/kotoba.git`, `:deps/root "lib/kotoba.langgraph"`). No monorepo checkout is needed.
 
 This repo is standalone-installable (M2/M4 step 1): every dependency in
@@ -24,11 +24,11 @@ monorepo resolves on its own:
 ```bash
 git clone https://github.com/cloud-itonami/app-itonami-cloud-itonami-isic-6810.git
 cd app-itonami-cloud-itonami-isic-6810
-./scripts/setup.sh   # resolve deps -> seed (in-memory) -> demo
+node scripts/setup.mts   # resolve deps -> seed (in-memory) -> demo
 ```
 
 Docker is **not used** — there is no `docker-compose.yml`, `Dockerfile`, or
-container step in this repo or in `scripts/setup.sh`. The demo is a
+container step in this repo or in `scripts/setup.mts`. The demo is a
 `kbb`/`clojure` JVM-free run against in-memory stores.
 
 ## Run Tests

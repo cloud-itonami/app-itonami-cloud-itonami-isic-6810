@@ -1,0 +1,126 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-isic-6810
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.isic6810realestateagency.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6810")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 19)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "CODE_OF_CONDUCT.md")
+    (:md/role :doc)
+    (:md/bytes 698)
+    (:md/sha256 "51c8597b7e9644582de2378e4712bb97bd0f92af6f1403da727ca22706efeab0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 1103)
+    (:md/sha256 "db363fc7378ac6528a9cd939cf6a7e23a7dce30378f8bc130541401a001083e9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "GOVERNANCE.md")
+    (:md/role :doc)
+    (:md/bytes 1370)
+    (:md/sha256 "26a46d8251af6fe6b8054bb1987c22cc446827b6a1eb9a9d7c5c55124cae2bdc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 19123)
+    (:md/sha256 "a8eae43069b727d3ff728c431832fd261370313e684b39e700d0363d5e39762d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1160)
+    (:md/sha256 "2d92143adf11d68ce174815bc20d02a027b474bd3fe2d80cce84d15dfe64490d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 6912)
+    (:md/sha256 "fd27f936cce8a7fa3a86348512a771adf34d7eeb240670b33cf405c47a09124d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 5694)
+    (:md/sha256 "c460ff7f69e48acbdc581cfbd0ddb45fcdfb46f0fe83240a08d1d7c73df2bc57"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/adr/0002-netherlands-owner-sale-profile.md")
+    (:md/role :adr)
+    (:md/bytes 4427)
+    (:md/sha256 "acec891fa3f9e3051bed3f0dba2d937a4f61050cb3ad9bc49b8858a23169c6ac"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "docs/adr/0003-japan-gates-and-already-closed.md")
+    (:md/role :adr)
+    (:md/bytes 1990)
+    (:md/sha256 "25e4469cb061b5f1896c5f62491cdf1245d0eb50d18a140284a33f302a01d645"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "docs/business-model.md")
+    (:md/role :doc)
+    (:md/bytes 7389)
+    (:md/sha256 "e54abf6deb7663956343e0967dbed55bb379813e865529f6e7898d394f0ca2d7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "docs/evidence/awai-3144-android-20261118/README.md")
+    (:md/role :readme)
+    (:md/bytes 1973)
+    (:md/sha256 "c2dee6b0a0af733bbc856d3aa181178d421e6772bc37d4edb135b9e89223a8bf"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "docs/evidence/awai-3752-android-20261121/README.md")
+    (:md/role :readme)
+    (:md/bytes 3608)
+    (:md/sha256 "fa6b53208398074eaf5f750a0ec2a74c63791a9232e10ec267603c5a05a95753"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "docs/fudosan-roles.md")
+    (:md/role :doc)
+    (:md/bytes 4291)
+    (:md/sha256 "1028bac39792d8eff7b0112a4318eb094f97789dc0b11044e696d735cfd623c2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "docs/nld-operator-guide.md")
+    (:md/role :doc)
+    (:md/bytes 3544)
+    (:md/sha256 "80dc1f95fe6df2cdabef78cdb43b2659f91487a6ce73c216b045c392aa20ec86"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "docs/onboarding-managed-starter.md")
+    (:md/role :doc)
+    (:md/bytes 4684)
+    (:md/sha256 "02443bfa8d3e846708fc13ff2d1b6b75892904e0348e67ee88e60d339224a080"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "docs/operator-guide.md")
+    (:md/role :doc)
+    (:md/bytes 1538)
+    (:md/sha256 "21de1c338fd0003ba700c6a63584f72060d7a84cb547026ecf77e7b96b02e936"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 5856)
+    (:md/sha256 "5b2cf38470b1742e6d19f2e697d4fe96ea3f4260aa98b4d38d99b7b6777f84f0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-18
+    (:md/path "docs/pii-boundary.md")
+    (:md/role :doc)
+    (:md/bytes 6730)
+    (:md/sha256 "cc66292b57c02db33f289875734986f5edb33e933153ac431aa6556cbee6f2c4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-19
+    (:md/path "docs/self-hosted-offer.md")
+    (:md/role :doc)
+    (:md/bytes 10633)
+    (:md/sha256 "e99aab5b275e394b802e100737a28f560712e272400119840ab8cad56ffd196d"))
+
+)

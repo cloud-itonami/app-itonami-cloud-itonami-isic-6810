@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-681-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6810",
+  "ontologySha256": "cf7270828577e2178fdbda81b262b335459c7241410cd056c1789bfce9354ae9",
+  "ontologyMetadataSha256": "599cc4004b3b730cf524015e6c8ff1397a3cf3c529b137668d9aeef936bf81cf",
+  "sdkTreeSha256": "86ea31b7aa39d16099952481eb85b41ad6ce6fc0431a8c8a0e9fd96499572d34",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a4126772d6524c14f37d3d2bed8c6f8d1e05535a64543b8373d2772fa5ea2a47"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "89056d56c4f3e3194472833fb94cc764c37b2a8682cfffa4cc4169f66638aed0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "aea5f59caa77f5b920b8eb6a18b2f80313e8cb2b57e9f241c655f911c6c0aa53"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorPolicy.ts",
+      "sha256": "c2276ea428322aa8f6a0a6af9fb052cafff54bee805ea17924561c5ee8f5cc4c"
+    },
+    {
+      "path": "sdk/ontology/actions/createPropertyListing.ts",
+      "sha256": "82485ebdd6bb90f04a3aae144556a0dc4bf77f65ce42f097b2e5181e1c59b891"
+    },
+    {
+      "path": "sdk/ontology/actions/executeTitleTransfer.ts",
+      "sha256": "e48ba1845a2b1007045291615c0175b47337ad63b25eb388203e341a27cece48"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "b584741a66d30f85fe62ffb58ffa75f99d691925f18dc811cc3ccc626098a148"
+    },
+    {
+      "path": "sdk/ontology/actions/syncLandRegistrySource.ts",
+      "sha256": "08950f6acbc88ba96c0a836b4c919fb5e242698b51a06d210ac40a8a6811ca32"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "92369c77ead6e5a7a07104713503f3727f4ae113e56f2099aac9197b40d5d6bc"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "9f4c2ebf03f5976b54cdd41533a893f22af9d61b81d21a51ea8778f4868cf667"
+    },
+    {
+      "path": "sdk/ontology/objects/ClosingRecord.ts",
+      "sha256": "d093ffcc0c83b05b22be9ef730408497f56bd754f1247c2f76cb02d4e5e40413"
+    },
+    {
+      "path": "sdk/ontology/objects/LandRegistrySource.ts",
+      "sha256": "b4b8861e3c80cd3c455ce9febc89747057ab2b9eb1727619fa7a4d0a979884cb"
+    },
+    {
+      "path": "sdk/ontology/objects/LeaseAgreement.ts",
+      "sha256": "52dd4f59601111c9aa98e6b07fb8ecb7c88b6bf8235ef22caa1ed7861e3e23ff"
+    },
+    {
+      "path": "sdk/ontology/objects/PropertyListing.ts",
+      "sha256": "2c13264f34693190a19585e8b91a8dbc47f38cea4bc371a0977ba436bf628bbf"
+    },
+    {
+      "path": "sdk/ontology/objects/RealtorGovernorPolicy.ts",
+      "sha256": "fb5a16363eb9177b7f4f4c502b3d12af54e5cac6dc8172c8e91daa9c3308b895"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "570449fa3945a659d72e008aeae363b40e75e9391d16bb482894017b63dab796"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "4fba8a2ec87549eacacf63e84195cc810bf97d6722b188fa5557d538ca7784e5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -105,7 +105,7 @@ is refused on load (`recordProblems` → `pii-prohibited`), not displayed.
 
 ## Tests
 
-`app/test/pii-boundary.test.mjs` proves the negative with strictly
+`app/test/pii-boundary.test.mts` proves the negative with strictly
 synthetic fixture identifiers (fictional `*.invalid` addresses,
 reserved-style numbers): fixture PII is rejected by `records.js`,
 refused by `store.js`, and never appears in anything either layer
