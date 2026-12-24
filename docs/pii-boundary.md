@@ -94,6 +94,8 @@ is refused on load (`recordProblems` → `pii-prohibited`), not displayed.
 - Records and closing cases live only in the device's IndexedDB
   (`itonami.registry.v1`), in the operator's own environment. There is
   no server copy, sync, export, or backup in this software.
+  A design for encrypted copies exists but is not implemented:
+  [record-storage-design.md](record-storage-design.md).
 - Retention is therefore bounded by the device: data is kept until the
   user deletes the record/case, clears the app's data, or uninstalls
   the app. Operators must apply their own APPI retention and deletion
