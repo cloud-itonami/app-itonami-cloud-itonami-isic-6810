@@ -18,6 +18,21 @@ declare module "*/vendor/kotoba-client-runtime.js" {
     method?: string,
   ): boolean;
   export function createClientConsentHost(options?: { document?: unknown }): unknown;
+  export function clientDisclosureProblems(value: unknown): unknown[];
+  export function createClientOperationBroker(options: {
+    runtime?: unknown;
+    requestedCapabilities?: readonly string[];
+    approvedOperations?: readonly unknown[];
+    hostSupportedOperations?: readonly unknown[];
+    consentHost?: unknown;
+    app?: unknown;
+  }): { invoke(selector: unknown, payload: unknown, options?: unknown): Promise<unknown> };
+  export function verifyClientArtifact(bytes: Uint8Array, declaration: unknown): Promise<{ verified: boolean; [key: string]: unknown }>;
+  export function mountRestrictedClientApp(options: {
+    artifact: unknown;
+    container: unknown;
+    broker: unknown;
+  }): Promise<{ close(): void; [key: string]: unknown }>;
 }
 
 declare module "*/dist/kotoba-client-runtime.js" {
@@ -38,15 +53,41 @@ declare module "*/dist/kotoba-client-runtime.js" {
     method?: string,
   ): boolean;
   export function createClientConsentHost(options?: { document?: unknown }): unknown;
+  export function clientDisclosureProblems(value: unknown): unknown[];
+  export function createClientOperationBroker(options: {
+    runtime?: unknown;
+    requestedCapabilities?: readonly string[];
+    approvedOperations?: readonly unknown[];
+    hostSupportedOperations?: readonly unknown[];
+    consentHost?: unknown;
+    app?: unknown;
+  }): { invoke(selector: unknown, payload: unknown, options?: unknown): Promise<unknown> };
+  export function verifyClientArtifact(bytes: Uint8Array, declaration: unknown): Promise<{ verified: boolean; [key: string]: unknown }>;
+  export function mountRestrictedClientApp(options: {
+    artifact: unknown;
+    container: unknown;
+    broker: unknown;
+  }): Promise<{ close(): void; [key: string]: unknown }>;
 }
 
 declare module "*/dist/lookup.js" {
   export interface LookupOperationDescriptor {
     capability: string;
+    service: string;
+    operation: string;
     consent: string;
     endpoint: unknown;
     "data-categories": string[];
     "redirect-origins"?: unknown;
+    disclosure: {
+      recipient: string;
+      country: string;
+      data: string[];
+      note: string;
+      withdrawal: string;
+      "foreign-info-url": string;
+      [key: string]: unknown;
+    };
     [key: string]: unknown;
   }
   export interface LookupOwner {
@@ -66,11 +107,66 @@ declare module "*/dist/lookup.js" {
   export function buildQuery(params: { lat: number; lon: number; radiusKm: number }): string;
   export function lookupUrl(op: LookupOperationDescriptor, query: string): string;
   export function parseResults(json: unknown): LookupResult[];
+  export const RADII_KM: readonly number[];
+  export function decimalsFor(radiusKm: number): number;
+  export function roundCoordinate(v: number, lim: number, decimals?: number): number;
   export function createLookup(options: {
     descriptor: unknown;
-    consentHost: unknown;
+    consentHost?: unknown;
+    invoke?: (selector: unknown, payload: unknown, options?: unknown) => Promise<unknown>;
   }): {
-    search(params: { lat: number; lon: number; radiusKm: number }): Promise<LookupResult[]>;
+    operation?: unknown;
+    search(params: { lat: number; lon: number; radiusKm: number; signal?: AbortSignal }): Promise<{ results: LookupResult[]; retrievedAt: string }>;
+  };
+}
+
+declare module "*/src/lookup.js" {
+  export interface LookupOperationDescriptor {
+    capability: string;
+    service: string;
+    operation: string;
+    consent: string;
+    endpoint: unknown;
+    "data-categories": string[];
+    "redirect-origins"?: unknown;
+    disclosure: {
+      recipient: string;
+      country: string;
+      data: string[];
+      note: string;
+      withdrawal: string;
+      "foreign-info-url": string;
+      [key: string]: unknown;
+    };
+    [key: string]: unknown;
+  }
+  export interface LookupOwner {
+    id: string;
+    label: string;
+    person: boolean;
+  }
+  export interface LookupResult {
+    item: string;
+    label: string;
+    lat: number | null;
+    lon: number | null;
+    owners: LookupOwner[];
+    [key: string]: unknown;
+  }
+  export function lookupOperation(descriptor: unknown): LookupOperationDescriptor;
+  export function buildQuery(params: { lat: number; lon: number; radiusKm: number }): string;
+  export function lookupUrl(op: LookupOperationDescriptor, query: string): string;
+  export function parseResults(json: unknown): LookupResult[];
+  export const RADII_KM: readonly number[];
+  export function decimalsFor(radiusKm: number): number;
+  export function roundCoordinate(v: number, lim: number, decimals?: number): number;
+  export function createLookup(options: {
+    descriptor: unknown;
+    consentHost?: unknown;
+    invoke?: (selector: unknown, payload: unknown, options?: unknown) => Promise<unknown>;
+  }): {
+    operation?: unknown;
+    search(params: { lat: number; lon: number; radiusKm: number; signal?: AbortSignal }): Promise<{ results: LookupResult[]; retrievedAt: string }>;
   };
 }
 
@@ -162,4 +258,22 @@ declare module "*/src/store.js" {
     set(key: string, value: unknown): Promise<boolean>;
     del?(key: string): Promise<void>;
   };
+}
+
+declare module "*/src/guest-form.js" {
+  export function bindForm(form: unknown, handler: (values: Record<string, unknown>, form: unknown) => void): () => void;
+  export function formValues(form: unknown): Record<string, unknown>;
+  export function isSingleLineInput(el: unknown): boolean;
+}
+
+declare module "*/dist/host-data.js" {
+  export interface HostData {
+    descriptor: unknown;
+    artifact: { revision: string; sha256: string; "max-bytes": number };
+    guest: string;
+    foreignInfo: string;
+    [key: string]: unknown;
+  }
+  const host: HostData;
+  export default host;
 }

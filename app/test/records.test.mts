@@ -25,11 +25,11 @@ const t1 = "2026-11-18T01:00:00.000Z";
 const base = {
   jurisdiction: "jpn",
   kind: "land",
-  address: "東京都港区芝公園四丁目",
+  address: "合成フィクスチャ地番",
   parcel: "4-2",
   areaM2: "1200.5",
-  lat: "35.6586",
-  lon: "139.7454",
+  lat: "0.4586",
+  lon: "-30.7454",
   rights: [
     { type: "ownership", holder: "株式会社テスト", share: "1/1", since: "2020-04-01" },
     { type: "ownership", holder: "" },

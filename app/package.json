@@ -15,8 +15,9 @@
     "build": "node scripts/build.mts",
     "test": "pnpm run build && node --test test/*.test.mts",
     "tauri": "tauri",
-    "build:desktop": "pnpm run build && tauri build --no-bundle",
-    "build:android": "pnpm run build && tauri android build --apk --target aarch64"
+    "build:desktop": "node scripts/deploy-gate.mts && pnpm run build && tauri build --no-bundle",
+    "build:android": "node scripts/deploy-gate.mts && pnpm run build && tauri android build --apk --target aarch64",
+    "release-gate": "node scripts/deploy-gate.mts"
   },
   "devDependencies": {
     "@tauri-apps/cli": "3.0.0-alpha.6"
