@@ -4,7 +4,7 @@
 // jinushi land-ownership actor ingests (jinushi.methods.normalize-wdqs). The
 // query goes straight from this device to query.wikidata.org through the
 // shared Kotoba broker, and only after a fresh approval of that one request;
-// the dialog shows the coordinates and radius that will be sent. Denying sends
+// the dialog shows the rounded coordinates and the radius that will be sent. Denying sends
 // nothing. Results are statements in Wikidata, not a land register.
 //
 // Like jinushi, the app does not show natural persons by name: an owner that
@@ -26,7 +26,7 @@ export function lookupOperation(descriptor) {
 const coord = (v, lim) => {
   const x = Number(v);
   if (!Number.isFinite(x) || Math.abs(x) > lim) throw new RangeError("invalid coordinate");
-  return Math.round(x * 1e5) / 1e5; // ~1 m; nothing finer is sent
+  return Math.round(x * 1e3) / 1e3; // about 100 m, finer than the smallest radius; nothing finer is sent
 };
 
 export function buildQuery({ lat, lon, radiusKm }) {

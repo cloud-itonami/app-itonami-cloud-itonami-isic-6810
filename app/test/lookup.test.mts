@@ -85,9 +85,12 @@ test("page and Tauri CSP allow only Wikidata besides IPC", async () => {
   }
 });
 
+const url0 = (q: string): string => decodeURIComponent(lookupUrl(op, q));
+
 test("the query sends only rounded coordinates and an offered radius", () => {
   const q = buildQuery({ lat: 35.658612345, lon: 139.745412345, radiusKm: 1 });
-  assert.match(q, /Point\(139\.74541 35\.65861\)/);
+  assert.match(q, /Point\(139\.745 35\.659\)/);
+  assert.ok(!url0(q).includes("139.7454") && !url0(q).includes("35.6586"), "nothing finer than about 100 m leaves the device");
   assert.match(q, /wikibase:radius "1"/);
   assert.match(q, /wdt:P127/);
   assert.throws(() => buildQuery({ lat: 0, lon: 0, radiusKm: 3 }), /radius/);

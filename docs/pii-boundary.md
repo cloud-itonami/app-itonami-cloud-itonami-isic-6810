@@ -38,7 +38,7 @@ an official registration. Only these fields may be stored:
 
 | Field | Content | Notes |
 |---|---|---|
-| `jurisdiction`, `kind`, `parcel`, `areaM2`, `lat`, `lon` | Property descriptors | Coordinates are user-typed; lookup sends them rounded to 1e-5° (~1 m) |
+| `jurisdiction`, `kind`, `parcel`, `areaM2`, `lat`, `lon` | Property descriptors | Coordinates are user-typed; lookup sends them rounded to three decimal places (about 100 m) |
 | `address` | Property location (所在) | The property's address, not a person's home address or contact address |
 | `rights[].type`, `rights[].share`, `rights[].since` | Right kind, share, date | Closed vocabularies / date format enforced by `recordData` |
 | `rights[].holder` | Rights holder as an organisation name or role label | Must not contain contact details or government identifiers (see prohibited list); prefer organisations (`株式会社…`) or roles over natural-person names, and keep any unavoidable name to the minimum needed to identify the right |
@@ -84,7 +84,8 @@ is refused on load (`recordProblems` → `pii-prohibited`), not displayed.
   rather than being stored and masked at display time. There is no
   code path that persists an unredacted value and redacts later.
 - **Coarsen before sending:** the only network operation
-  (`query-owned-by-near`, Wikidata) sends coordinates rounded to 1e-5°
+  (`query-owned-by-near`, Wikidata) sends coordinates rounded to three decimal
+  places (about 100 m)
   and one of four fixed radii, only after a fresh per-operation
   consent; denying sends nothing. See `app/README.md` "Consent and
   network."
