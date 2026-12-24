@@ -11,18 +11,8 @@
           "timeoutSec": 900
         },
         {
-          "id": "edn---.osdk.mts-lossless-parity",
-          "run": "pnpm osdk:parity",
-          "timeoutSec": 900
-        },
-        {
           "id": "compile-ontology.mts-with-osdk-maker",
           "run": "pnpm osdk:compile",
-          "timeoutSec": 900
-        },
-        {
-          "id": "verify-deterministic-osdk-generator-sdk-manifest",
-          "run": "pnpm run osdk:check",
           "timeoutSec": 900
         },
         {
@@ -48,6 +38,20 @@
       ],
       "install": [
         "pnpm install --frozen-lockfile"
+      ]
+    },
+    {
+      "id": "osdk",
+      "workdir": "osdk",
+      "install": [
+        "pnpm install --frozen-lockfile --ignore-workspace"
+      ],
+      "steps": [
+        {
+          "id": "osdk-check",
+          "run": "pnpm run check",
+          "timeoutSec": 900
+        }
       ]
     },
     {

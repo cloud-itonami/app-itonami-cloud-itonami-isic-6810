@@ -8,11 +8,10 @@
   },
   "scripts": {
     "hygiene": "node scripts/check-hygiene.mts",
-    "osdk:parity": "node osdk/parity.mts",
     "osdk:compile": "maker -i osdk/ontology.mts -o osdk/ontology.json",
     "osdk:build-sdk": "tsc --ignoreConfig --module NodeNext --moduleResolution NodeNext --target ES2024 --strict --skipLibCheck --declaration --outDir osdk/sdk/dist osdk/sdk/index.ts",
     "osdk:generate": "node osdk/generate-sdk.mts --write && pnpm run osdk:build-sdk",
-    "osdk:check": "node osdk/generate-sdk.mts && pnpm run osdk:build-sdk",
+    "osdk:check": "pnpm --dir osdk run check",
     "typecheck": "pnpm run osdk:build-sdk && tsc --noEmit",
     "test:osdk": "node --test osdk/*.test.mts",
     "test:scripts": "node --test scripts/*.test.mts",
@@ -22,7 +21,7 @@
     "verify:apk:test": "node scripts/test-verify-release-apk.mts",
     "setup": "node scripts/setup.mts",
     "proof:standalone": "node scripts/proof-standalone.mts",
-    "check": "pnpm run hygiene && pnpm run osdk:parity && pnpm run osdk:compile && pnpm run osdk:check && pnpm run typecheck && pnpm run test && pnpm run test:app && pnpm run verify:apk:test"
+    "check": "pnpm run hygiene && pnpm run osdk:compile && pnpm run osdk:check && pnpm run typecheck && pnpm run test && pnpm run test:app && pnpm run verify:apk:test"
   },
   "dependencies": {
     "@osdk/api": "2.95.0",

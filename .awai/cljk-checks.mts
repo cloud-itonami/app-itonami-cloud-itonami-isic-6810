@@ -45,7 +45,11 @@ if (command === "lint") {
   const was = new Map([...origins.matchAll(/"([^"]+)"\s+"(\.clj[cs]?)"/g)].map((m) => [m[1]!, m[2]!]));
   const dirs = ["src", "test"].map((d) => copy(d, join(work, d), (path) => was.get(path) ?? ".cljc"));
   if (!dirs.some((d) => files(d).some((f) => /\.clj[cs]?$/.test(f)))) throw new Error("no source to lint");
-  run("clj-kondo", ["--lint", ...dirs, "--fail-level", "error"]);
+  // kotoba.test has the macros of clojure.test. format, spit and Exception are JVM names that clj-kondo also looks up
+  // in its ClojureScript pass over .cljc files.
+  const same = ["deftest", "is", "testing", "are"].map((m) => `kotoba.test/${m} clojure.test/${m}`).join(" ");
+  const config = `{:lint-as {${same}} :linters {:unresolved-symbol {:exclude [(kotoba.test/is [thrown? thrown-with-msg?]) format spit Exception]}}}`;
+  run("clj-kondo", ["--lint", ...dirs, "--fail-level", "error", "--config", config]);
 }
 const sources = ["src", "test", ...values.with].map((dir, i) => copy(dir, join(work, String(i)), () => ".cljk"));
 if (command === "main" && name) kbb(`(ns cljk-main (:require [${name} :as main]))\n(main/-main)\n`, sources);
