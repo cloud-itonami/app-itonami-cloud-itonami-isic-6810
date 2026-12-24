@@ -9,10 +9,8 @@ name: ci
 # needed. Same pattern as cloud-itonami-isic-6910 / cloud-itonami-6310 /
 # ai-gftd-itonami's ci.yml.
 
+# Manual only: the checks run from .awai/ci.json on the Awai VM plane (AWAI-4466).
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 jobs:
