@@ -1,6 +1,6 @@
 {
   "schema": "awai-repo-ci.v1",
-  "image": "awai-ci-node24:20261216",
+  "image": "awai-ci-clj24:20261217",
   "jobs": [
     {
       "id": "parity",
@@ -48,6 +48,24 @@
       ],
       "install": [
         "pnpm install --frozen-lockfile"
+      ]
+    },
+    {
+      "id": "cljk",
+      "memoryMiB": 3072,
+      "install": [
+        "d=.awai-ci/kotoba; git init -q $d && git -C $d remote add origin https://github.com/kotoba-lang/kotoba.git && git -C $d sparse-checkout set --no-cone '/lib/*/src/' && git -C $d fetch -q --depth 1 --filter=blob:none origin 7e1dbe0aece831138e6106c59d2b26375d0f60c4 && git -C $d checkout -q FETCH_HEAD",
+        "d=.awai-ci/isic-8291; git init -q $d && git -C $d remote add origin https://github.com/cloud-itonami/app-itonami-cloud-itonami-isic-8291.git && git -C $d fetch -q --depth 1 --filter=blob:none origin 448cc9b93a7d8dc369d1b4b8c64b38e052271453 && git -C $d checkout -q FETCH_HEAD"
+      ],
+      "steps": [
+        {
+          "id": "lint",
+          "run": "node .awai/cljk-checks.mts lint"
+        },
+        {
+          "id": "test",
+          "run": "node .awai/cljk-checks.mts test --kotoba .awai-ci/kotoba --with .awai-ci/isic-8291/src"
+        }
       ]
     }
   ]
