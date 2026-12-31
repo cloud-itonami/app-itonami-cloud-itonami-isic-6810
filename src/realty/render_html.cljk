@@ -17,9 +17,14 @@
   content, byte-identical across reruns against the same seed (verified
   by diffing two consecutive runs before shipping).
 
+  Uses standalone AWAI-4144 semantic design tokens and accessible CSS
+  (light and dark modes, 44px minimum tap targets, 3px :focus-visible
+  outline, prefers-reduced-motion: reduce, and forced-colors: active)
+  with no external design-system dependency.
+
   Usage: `kbb -M:dev:render-html [out-file]`
   (default `docs/samples/operator-console.html`)."
-  (:require [jp-go-dds.skin]
+  (:require [kotoba.lang.io.file :as io-file]
             [kotoba.lang.text :as str]
             [realty.store :as store]
             [realty.operation :as op]
@@ -109,7 +114,8 @@
   (-> (str v)
       (str/replace "&" "&amp;")
       (str/replace "<" "&lt;")
-      (str/replace ">" "&gt;")))
+      (str/replace ">" "&gt;")
+      (str/replace "\"" "&quot;")))
 
 (defn- last-fact-for [ledger subject-id]
   (last (filter #(= (:subject %) subject-id) ledger)))
@@ -132,14 +138,14 @@
     "&mdash;"))
 
 (defn- listing-row [ledger {:keys [id address jurisdiction status] :as l}]
-  (format "        <tr><td>%s</td><td>%s</td><td>%s</td><td class=\"amt\">%s</td><td>%s</td><td>%s</td></tr>"
-          (esc id) (esc address) (esc jurisdiction) (fmt-price l)
-          (esc (name (or status :n-a))) (status-cell ledger id)))
+  (str "        <tr><td>" (esc id) "</td><td>" (esc address) "</td><td>"
+       (esc jurisdiction) "</td><td class=\"amt\">" (fmt-price l) "</td><td>"
+       (esc (name (or status :n-a))) "</td><td>" (status-cell ledger id) "</td></tr>"))
 
 (defn- ledger-row [{:keys [t op subject basis]}]
-  (format "        <tr><td>%s</td><td><code>%s</code></td><td>%s</td><td>%s</td></tr>"
-          (esc (name t)) (esc (name (or op :n-a))) (esc subject)
-          (esc (or (some->> basis (map name) (str/join ", ")) ""))))
+  (str "        <tr><td>" (esc (name t)) "</td><td><code>" (esc (name (or op :n-a)))
+       "</code></td><td>" (esc subject) "</td><td>"
+       (esc (or (some->> basis (map name) (str/join ", ")) "")) "</td></tr>"))
 
 (def ^:private action-gate-rows
   ;; Static description of this actor's own op contract
@@ -150,6 +156,148 @@
    "        <tr><td><code>:jurisdiction/assess</code></td><td><span class=\"warn\">ALWAYS human approval, even when clean</span></td></tr>"
    "        <tr><td><code>:kyc/screen</code></td><td><span class=\"warn\">ALWAYS human approval &middot; sanctions/PEP hit is un-overridable HOLD</span></td></tr>"
    "        <tr><td><code>:closing/submit</code></td><td><span class=\"warn\">ALWAYS human approval &middot; actuation gate, never auto at any phase</span></td></tr>"])
+
+(def awai-4144-css
+  "Standalone AWAI-4144 semantic design tokens and WCAG 2.2 AA accessible CSS."
+  (str
+   "/* AWAI-4144 canonical semantic design tokens */\n"
+   ":root {\n"
+   "  color-scheme: light dark;\n"
+   "  --paper: #f6f3ec;\n"
+   "  --surface: #fffdf7;\n"
+   "  --ink: #172c29;\n"
+   "  --muted: #415e57;\n"
+   "  --action: #00655b;\n"
+   "  --action-hover: #005047;\n"
+   "  --on-action: #fffdf7;\n"
+   "  --focus: #8e381e;\n"
+   "  --line: #71867e;\n"
+   "  --radius: .875rem;\n"
+   "  --ok: #13632e;\n"
+   "  --warn: #7d4e00;\n"
+   "  --critical: #a61c1c;\n"
+   "  --badge-bg: #e7f3ef;\n"
+   "  --badge-ink: #005047;\n"
+   "  --table-head-bg: #ede9df;\n"
+   "  --code-bg: #efece3;\n"
+   "  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Noto Sans JP\", \"Yu Gothic\", sans-serif;\n"
+   "  --font-mono: ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, monospace;\n"
+   "}\n"
+   ":root[data-theme=\"light\"] { color-scheme: light; }\n"
+   ":root[data-theme=\"dark\"] {\n"
+   "  color-scheme: dark;\n"
+   "  --paper: #101918;\n"
+   "  --surface: #1b2926;\n"
+   "  --ink: #f0f5ee;\n"
+   "  --muted: #b4c8bf;\n"
+   "  --action: #8ee0c5;\n"
+   "  --action-hover: #a9eedd;\n"
+   "  --on-action: #0d241d;\n"
+   "  --focus: #ffac84;\n"
+   "  --line: #899e94;\n"
+   "  --ok: #72e096;\n"
+   "  --warn: #f5cc66;\n"
+   "  --critical: #ff9c94;\n"
+   "  --badge-bg: #13352f;\n"
+   "  --badge-ink: #a9eedd;\n"
+   "  --table-head-bg: #223531;\n"
+   "  --code-bg: #243733;\n"
+   "}\n"
+   "@media (prefers-color-scheme: dark) {\n"
+   "  :root:not([data-theme=\"light\"]) {\n"
+   "    color-scheme: dark;\n"
+   "    --paper: #101918;\n"
+   "    --surface: #1b2926;\n"
+   "    --ink: #f0f5ee;\n"
+   "    --muted: #b4c8bf;\n"
+   "    --action: #8ee0c5;\n"
+   "    --action-hover: #a9eedd;\n"
+   "    --on-action: #0d241d;\n"
+   "    --focus: #ffac84;\n"
+   "    --line: #899e94;\n"
+   "    --ok: #72e096;\n"
+   "    --warn: #f5cc66;\n"
+   "    --critical: #ff9c94;\n"
+   "    --badge-bg: #13352f;\n"
+   "    --badge-ink: #a9eedd;\n"
+   "    --table-head-bg: #223531;\n"
+   "    --code-bg: #243733;\n"
+   "  }\n"
+   "}\n"
+   "*, *::before, *::after { box-sizing: border-box; }\n"
+   "[hidden] { display: none !important; }\n"
+   "body {\n"
+   "  margin: 0 auto;\n"
+   "  max-width: 64rem;\n"
+   "  padding: 1.5rem 1rem 3rem;\n"
+   "  background: var(--paper);\n"
+   "  color: var(--ink);\n"
+   "  font-family: var(--font-sans);\n"
+   "  line-height: 1.65;\n"
+   "  overflow-wrap: anywhere;\n"
+   "}\n"
+   ".skip-link {\n"
+   "  position: absolute;\n"
+   "  left: -9999px;\n"
+   "  top: 0;\n"
+   "  min-height: 44px;\n"
+   "  min-width: 44px;\n"
+   "  display: inline-flex;\n"
+   "  align-items: center;\n"
+   "  padding: .5rem 1rem;\n"
+   "  background: var(--surface);\n"
+   "  color: var(--ink);\n"
+   "  border: 2px solid var(--focus);\n"
+   "  border-radius: var(--radius);\n"
+   "  font-weight: 700;\n"
+   "  text-decoration: none;\n"
+   "}\n"
+   ".skip-link:focus, .skip-link:focus-visible { left: 1rem; top: 1rem; z-index: 100; }\n"
+   ":focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }\n"
+   "button, [role=\"button\"], .btn, .cta-button, .cta-primary, .cta-secondary, .skip-link, summary, input, select, textarea {\n"
+   "  min-height: 44px;\n"
+   "  min-width: 44px;\n"
+   "}\n"
+   "a { color: var(--action); text-underline-offset: .2em; }\n"
+   "a:hover { color: var(--action-hover); }\n"
+   "h1 { font-size: 1.85rem; line-height: 1.35; margin: 0; color: var(--ink); }\n"
+   "h2 { font-size: 1.3rem; line-height: 1.4; margin: 0 0 .75rem; padding-bottom: .4rem; border-bottom: 1px solid var(--line); color: var(--ink); }\n"
+   "p { margin: 0 0 .9rem; }\n"
+   ".bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 0 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--line); }\n"
+   ".badge { display: inline-flex; align-items: center; font-size: .8125rem; font-weight: 700; padding: .2rem .75rem; border-radius: 999px; background: var(--badge-bg); color: var(--badge-ink); border: 1px solid var(--line); }\n"
+   ".card { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.25rem 0; background: var(--surface); }\n"
+   ".card > :first-child { margin-top: 0; }\n"
+   ".card > :last-child { margin-bottom: 0; }\n"
+   ".table-wrap { overflow-x: auto; max-width: 100%; }\n"
+   "table { border-collapse: collapse; width: 100%; margin: .5rem 0 .25rem; font-size: .875rem; }\n"
+   "th, td { border: 1px solid var(--line); padding: .55rem .75rem; text-align: left; vertical-align: top; }\n"
+   "th { background: var(--table-head-bg); font-weight: 700; color: var(--ink); }\n"
+   "code, pre { font-family: var(--font-mono); }\n"
+   "code { background: var(--code-bg); border: 1px solid var(--line); border-radius: .25rem; padding: .05rem .35rem; font-size: .9em; }\n"
+   "pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: calc(var(--radius) * .6); padding: 1rem; overflow-x: auto; font-size: .8125rem; line-height: 1.65; }\n"
+   "pre code { background: none; border: 0; padding: 0; }\n"
+   ".muted { color: var(--muted); font-weight: 400; }\n"
+   ".ok { color: var(--ok); font-weight: 700; }\n"
+   ".warn { color: var(--warn); font-weight: 700; }\n"
+   ".err, .critical { color: var(--critical); font-weight: 700; }\n"
+   ".critical-cell { background: var(--critical); color: var(--on-action); font-weight: 700; }\n"
+   ".num, .amt { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }\n"
+   "img, svg { max-width: 100%; height: auto; }\n"
+   "@media (prefers-reduced-motion: reduce) {\n"
+   "  *, *::before, *::after {\n"
+   "    animation-duration: .01ms !important;\n"
+   "    animation-iteration-count: 1 !important;\n"
+   "    transition-duration: .01ms !important;\n"
+   "    scroll-behavior: auto !important;\n"
+   "  }\n"
+   "}\n"
+   "@media (forced-colors: active) {\n"
+   "  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }\n"
+   "  a { color: LinkText; }\n"
+   "  button, .btn, .cta-button, .cta-primary, .cta-secondary { border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; }\n"
+   "  button:hover, .btn:hover, .cta-button:hover, .cta-primary:hover, .cta-secondary:hover { background: Highlight; color: HighlightText; border-color: Highlight; }\n"
+   "  .card, .badge, th, td, code, pre, .skip-link { border-color: CanvasText; }\n"
+   "}"))
 
 (defn render
   "Renders the full operator-console.html document from a store `db`
@@ -162,51 +310,67 @@
         listing-rows (str/join "\n" (map (partial listing-row ledger) listings))
         ledger-rows (str/join "\n" (map ledger-row ledger))]
     (str
-     "<html><head><meta charset=\"utf-8\"><title>cloud-itonami-isic-6810 &middot; real-estate closing/title-transfer</title><style>"
-   (jp-go-dds.skin/dds+skin)
-   "</style></head><body>\n"
+     "<!DOCTYPE html>\n"
+     "<html lang=\"en\">\n"
+     "<head>\n"
+     "<meta charset=\"utf-8\">\n"
+     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+     "<title>cloud-itonami-isic-6810 &middot; real-estate closing/title-transfer</title>\n"
+     "<style>\n"
+     awai-4144-css "\n"
+     "</style>\n"
+     "</head>\n"
+     "<body>\n"
+     "<a class=\"skip-link\" href=\"#main\">Skip to main content</a>\n"
      "<header class=\"bar\">\n"
      "  <h1>Real-estate closing / title-transfer (ISIC 6810) — Operator Console</h1>\n"
      "  <span class=\"badge\">read-only sample · governor-gated · closing/title-transfer actuation always human-approved</span>\n"
      "</header>\n"
-     "<main>\n"
+     "<main id=\"main\">\n"
      "  <section class=\"card\">\n"
      "    <h2>Listings</h2>\n"
      "    <p class=\"muted\">Demo snapshot — build-time-generated from <code>realty.store</code> via <code>realty.render-html</code> (<code>kbb -M:dev:render-html</code>), regenerated nightly.</p>\n"
+     "    <div class=\"table-wrap\">\n"
      "    <table>\n"
-     "      <thead><tr><th>Listing</th><th>Address</th><th>Jurisdiction</th><th>Price</th><th>Status</th><th>Last op status</th></tr></thead>\n"
+     "      <thead><tr><th scope=\"col\">Listing</th><th scope=\"col\">Address</th><th scope=\"col\">Jurisdiction</th><th scope=\"col\">Price</th><th scope=\"col\">Status</th><th scope=\"col\">Last op status</th></tr></thead>\n"
      "      <tbody>\n"
      listing-rows "\n"
      "      </tbody>\n"
      "    </table>\n"
+     "    </div>\n"
      "  </section>\n"
      "  <section class=\"card\">\n"
      "    <h2>Action gate (RealtorGovernor)</h2>\n"
      "    <p class=\"muted\">HARD holds (fabricated jurisdiction law, sanctions/PEP hit, incomplete disclosure documents) cannot be overridden by a human approver. A real title-transfer recording or escrow-fund disbursement is never autonomous, at any phase.</p>\n"
+     "    <div class=\"table-wrap\">\n"
      "    <table>\n"
-     "      <thead><tr><th>Op</th><th>Gate</th></tr></thead>\n"
+     "      <thead><tr><th scope=\"col\">Op</th><th scope=\"col\">Gate</th></tr></thead>\n"
      "      <tbody>\n"
      (str/join "\n" action-gate-rows) "\n"
      "      </tbody>\n"
      "    </table>\n"
+     "    </div>\n"
      "  </section>\n"
      "  <section class=\"card\">\n"
      "    <h2>Audit ledger (this run)</h2>\n"
      "    <p class=\"muted\">Append-only decision-fact log — every proposal, hold and commit this scenario produced.</p>\n"
+     "    <div class=\"table-wrap\">\n"
      "    <table>\n"
-     "      <thead><tr><th>Fact</th><th>Op</th><th>Subject</th><th>Basis</th></tr></thead>\n"
+     "      <thead><tr><th scope=\"col\">Fact</th><th scope=\"col\">Op</th><th scope=\"col\">Subject</th><th scope=\"col\">Basis</th></tr></thead>\n"
      "      <tbody>\n"
      ledger-rows "\n"
      "      </tbody>\n"
      "    </table>\n"
+     "    </div>\n"
      "  </section>\n"
      "</main>\n"
-     "</body></html>\n")))
+     "</body>\n"
+     "</html>\n")))
 
 (defn -main [& args]
   (let [out (or (first args) "docs/samples/operator-console.html")
         db (run-demo!)
         html (render db)]
-    (spit out html)
+    (io-file/write-string out html)
     (println "wrote" out "(" (count (store/ledger db)) "ledger facts,"
              (count (store/closing-history db)) "draft closing records )")))
